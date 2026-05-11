@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Памятка: Производная</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 13pt;
+    line-height: 1.6;
+    color: #2c3e50;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+    margin: 0;
+    padding: 30px 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 {
+    text-align: center;
+    font-size: 28pt;
+    color: #1a365d;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #718096;
+    font-style: italic;
+    margin-bottom: 36px;
+    font-size: 13pt;
+  }
+  h2 {
+    font-size: 18pt;
+    color: #1a365d;
+    margin-top: 36px;
+    padding: 12px 16px;
+    background: linear-gradient(90deg, #4299e1 0%, #667eea 100%);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon {
+    background: rgba(255,255,255,0.25);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18pt;
+  }
+  h3 {
+    font-size: 14pt;
+    color: #2c5282;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 14px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid #4299e1;
+  }
+  .card.warning { border-left-color: #f6ad55; background: #fffaf0; }
+  .card.success { border-left-color: #48bb78; background: #f0fff4; }
+  .card.idea { border-left-color: #9f7aea; background: #faf5ff; }
+  .formula {
+    background: #f7fafc;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin: 10px 0;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+  }
+  .key-formula {
+    background: linear-gradient(135deg, #fef5e7 0%, #fef9f0 100%);
+    border: 2px solid #f6ad55;
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin: 14px 0;
+    text-align: center;
+    font-size: 14pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  th {
+    background: #2c5282;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12pt;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 12pt;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f7fafc; }
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin: 14px 0;
+    padding: 12px 16px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .step-num {
+    background: linear-gradient(135deg, #4299e1, #667eea);
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    font-size: 14pt;
+  }
+  .step-body { flex: 1; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+  .tip {
+    font-size: 11.5pt;
+    color: #4a5568;
+    font-style: italic;
+    margin-top: 6px;
+  }
+  .keyword { color: #c53030; font-weight: bold; }
+  .accent { color: #2b6cb0; font-weight: bold; }
+  ul.clean { padding-left: 20px; }
+  ul.clean li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Производная</h1>
+<!-- =================== РАЗДЕЛ 1 =================== -->
+<h2><span class="icon">①</span> Что такое производная</h2>
+
+<div class="card">
+  <p>Производная функции $f(x)$ в точке $x_0$ — это <span class="accent">скорость изменения</span> функции в этой точке. Формально:</p>
+  <div class="key-formula">
+    $$f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}$$
+  </div>
+  <p class="tip">На практике предел почти никогда не считают «вручную» — пользуются <b>таблицей производных</b> и <b>правилами дифференцирования</b>.</p>
+</div>
+
+<div class="grid-2">
+  <div class="card idea">
+    <h3>📐 Геометрический смысл</h3>
+    <p>$f'(x_0)$ — это <span class="keyword">угловой коэффициент касательной</span> к графику функции в точке $x_0$:</p>
+    <div class="formula">$f'(x_0) = \operatorname{tg}\alpha = k$</div>
+    <p class="tip">где $\alpha$ — угол между касательной и осью $Ox$.</p>
+    <p><b>Уравнение касательной:</b></p>
+    <div class="formula">$y = f(x_0) + f'(x_0)(x - x_0)$</div>
+  </div>
+
+  <div class="card idea">
+    <h3>🚗 Физический смысл</h3>
+    <p>Если $s(t)$ — координата (путь), то производная — это <span class="keyword">скорость</span>:</p>
+    <div class="formula">$v(t) = s'(t)$</div>
+    <p>Если $v(t)$ — скорость, то её производная — это <span class="keyword">ускорение</span>:</p>
+    <div class="formula">$a(t) = v'(t) = s''(t)$</div>
+    <p class="tip">Вообще: производная по времени = скорость изменения величины.</p>
+  </div>
+</div>
+
+<!-- =================== РАЗДЕЛ 2 =================== -->
+<h2><span class="icon">②</span> Таблица производных</h2>
+
+<table>
+  <tr><th style="width: 50%;">Функция $f(x)$</th><th>Производная $f'(x)$</th></tr>
+  <tr><td>$C$ &nbsp; (константа)</td><td>$0$</td></tr>
+  <tr><td>$x$</td><td>$1$</td></tr>
+  <tr><td>$x^n$</td><td>$n \cdot x^{n-1}$</td></tr>
+  <tr><td>$\sqrt{x}$</td><td>$\dfrac{1}{2\sqrt{x}}$</td></tr>
+  <tr><td>$\dfrac{1}{x}$</td><td>$-\dfrac{1}{x^2}$</td></tr>
+  <tr><td>$\sin x$</td><td>$\cos x$</td></tr>
+  <tr><td>$\cos x$</td><td>$-\sin x$</td></tr>
+  <tr><td>$\operatorname{tg} x$</td><td>$\dfrac{1}{\cos^2 x}$</td></tr>
+  <tr><td>$\operatorname{ctg} x$</td><td>$-\dfrac{1}{\sin^2 x}$</td></tr>
+  <tr><td>$e^x$</td><td>$e^x$</td></tr>
+  <tr><td>$a^x$</td><td>$a^x \cdot \ln a$</td></tr>
+  <tr><td>$\ln x$</td><td>$\dfrac{1}{x}$</td></tr>
+  <tr><td>$\log_a x$</td><td>$\dfrac{1}{x \ln a}$</td></tr>
+</table>
+
+<!-- =================== РАЗДЕЛ 3 =================== -->
+<h2><span class="icon">③</span> Правила дифференцирования</h2>
+
+<table>
+  <tr><th style="width: 50%;">Что дифференцируем</th><th>Формула</th></tr>
+  <tr><td>Сумма / разность</td><td>$(u \pm v)' = u' \pm v'$</td></tr>
+  <tr><td>Константа множителем</td><td>$(C \cdot u)' = C \cdot u'$</td></tr>
+  <tr><td>Произведение</td><td>$(u \cdot v)' = u'v + uv'$</td></tr>
+  <tr><td>Частное</td><td>$\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$</td></tr>
+  <tr><td>Сложная функция (цепное правило)</td><td>$\big(f(g(x))\big)' = f'(g(x)) \cdot g'(x)$</td></tr>
+</table>
+
+<div class="card warning">
+  <h3>⚠️ Самое частое место для ошибок — цепное правило</h3>
+  <p>Когда функция «внутри» функции, не забывай умножать на производную внутренней:</p>
+  <div class="formula">$(\sin 3x)' = \cos 3x \cdot 3 = 3\cos 3x$</div>
+  <div class="formula">$\big((2x+5)^{10}\big)' = 10(2x+5)^9 \cdot 2 = 20(2x+5)^9$</div>
+  <div class="formula">$\big(\sqrt{x^2+1}\big)' = \dfrac{1}{2\sqrt{x^2+1}} \cdot 2x = \dfrac{x}{\sqrt{x^2+1}}$</div>
+</div>
+
+<!-- =================== РАЗДЕЛ 4 =================== -->
+<h2><span class="icon">④</span> Алгоритм: как взять производную</h2>
+
+<div class="step">
+  <div class="step-num">1</div>
+  <div class="step-body">
+    <b>Посмотри на структуру функции.</b> Это сумма? произведение? частное? сложная функция (одна внутри другой)?
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">2</div>
+  <div class="step-body">
+    <b>Выбери правило</b> в зависимости от структуры:
+    <ul class="clean">
+      <li>Сумма $f \pm g$ → дифференцируй каждое слагаемое отдельно</li>
+      <li>Константа·функция → константу выноси, дифференцируй функцию</li>
+      <li>Произведение или частное → формула $u'v \pm uv'$</li>
+      <li>Сложная функция → цепное правило</li>
+    </ul>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">3</div>
+  <div class="step-body">
+    <b>Бери производные «кирпичиков»</b> по таблице.
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">4</div>
+  <div class="step-body">
+    <b>Упрости</b> полученное выражение (приведи подобные, вынеси общий множитель).
+  </div>
+</div>
+
+<div class="card success">
+  <h3>Пример: $f(x) = 3x^4 - 2\sin x + \dfrac{5}{x}$</h3>
+  <p><b>Шаг 1.</b> Это сумма трёх слагаемых → дифференцируем каждое.</p>
+  <p><b>Шаг 2.</b> Применяем таблицу и правило «константа выносится»:</p>
+  <div class="formula">
+    $f'(x) = 3 \cdot 4x^3 - 2\cos x + 5 \cdot \left(-\dfrac{1}{x^2}\right) = 12x^3 - 2\cos x - \dfrac{5}{x^2}$
+  </div>
+</div>
+
+<!-- =================== РАЗДЕЛ 5 =================== -->
+<h2><span class="icon">⑤</span> Применение к анализу функций</h2>
+
+<div class="card">
+  <h3>🔍 Что говорит знак производной</h3>
+  <table style="margin-top: 10px;">
+    <tr><th>Если на интервале...</th><th>...то функция</th></tr>
+    <tr><td>$f'(x) > 0$</td><td><span class="accent">возрастает</span> ↗</td></tr>
+    <tr><td>$f'(x) < 0$</td><td><span class="accent">убывает</span> ↘</td></tr>
+    <tr><td>$f'(x) = 0$ или не существует</td><td>возможная <span class="keyword">критическая точка</span> (экстремум)</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>🏔 Точки максимума и минимума</h3>
+  <p>В <b>точке максимума</b> производная меняет знак с «+» на «−»:</p>
+  <div class="formula">$f'(x) > 0$ слева &nbsp;→&nbsp; $f'(x_0) = 0$ &nbsp;→&nbsp; $f'(x) < 0$ справа</div>
+  <p>В <b>точке минимума</b> — наоборот, с «−» на «+»:</p>
+  <div class="formula">$f'(x) < 0$ слева &nbsp;→&nbsp; $f'(x_0) = 0$ &nbsp;→&nbsp; $f'(x) > 0$ справа</div>
+</div>
+
+<div class="card">
+  <h3>📋 Алгоритм исследования функции на экстремум</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">Найди $f'(x)$ — производную функции.</div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">Реши уравнение $f'(x) = 0$ и найди точки, где производная не существует — это <b>критические точки</b>.</div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">Нарисуй числовую ось, отметь критические точки и определи знак $f'(x)$ на каждом интервале (метод интервалов).</div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">По смене знака определи: где максимум (+→−), где минимум (−→+), где промежутки возрастания и убывания.</div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-body">Если нужно — посчитай значения функции в найденных точках.</div>
+  </div>
+</div>
+
+<div class="card warning">
+  <h3>⚠️ Важно: наибольшее/наименьшее значение на отрезке</h3>
+  <p>На отрезке $[a, b]$ наибольшее и наименьшее значения функции достигаются <b>либо в критических точках, либо на концах отрезка</b>. Алгоритм:</p>
+  <ol>
+    <li>Найди критические точки внутри $[a, b]$.</li>
+    <li>Вычисли $f$ в этих точках <b>и</b> в $a$ и $b$.</li>
+    <li>Сравни — самое большое значение это max, самое маленькое это min.</li>
+  </ol>
+  <p class="tip">Не нужно проверять знаки производной — достаточно сравнить значения функции!</p>
+</div>
+
+<!-- =================== РАЗДЕЛ 6 =================== -->
+<h2><span class="icon">⑥</span> Производная на ЕГЭ: типичные задачи</h2>
+
+<div class="card idea">
+  <h3>Тип 1. По графику $f(x)$ найти количество точек, где $f'(x) = 0$</h3>
+  <p><b>Смысл:</b> $f'(x) = 0$ — это точки, где касательная горизонтальна. На графике это «горбы» и «впадины» (точки экстремума).</p>
+  <p><b>Алгоритм:</b> посчитай количество точек максимума и минимума на картинке.</p>
+</div>
+
+<div class="card idea">
+  <h3>Тип 2. По графику $f'(x)$ найти промежутки возрастания/убывания $f(x)$</h3>
+  <p><b>Смысл:</b> где $f'(x) > 0$ (график над осью $Ox$) — там $f$ возрастает; где $f'(x) < 0$ (под осью) — там $f$ убывает.</p>
+  <p class="tip">Не путай график функции с графиком её производной! Внимательно смотри на подпись.</p>
+</div>
+
+<div class="card idea">
+  <h3>Тип 3. Уравнение касательной</h3>
+  <p>Касательная к графику $y = f(x)$ в точке $x_0$:</p>
+  <div class="formula">$y = f(x_0) + f'(x_0)(x - x_0)$</div>
+  <p><b>Алгоритм:</b></p>
+  <ol>
+    <li>Вычисли $f(x_0)$.</li>
+    <li>Найди $f'(x)$ и вычисли $f'(x_0)$.</li>
+    <li>Подставь в формулу.</li>
+  </ol>
+</div>
+
+<div class="card idea">
+  <h3>Тип 4. Найти наибольшее (наименьшее) значение функции на отрезке</h3>
+  <p>Используй алгоритм из раздела ⑤ (значения в критических точках + на концах).</p>
+</div>
+
+<div class="card idea">
+  <h3>Тип 5. Физика: дано $s(t)$ или $v(t)$, найти скорость / ускорение в момент</h3>
+  <ul class="clean">
+    <li>Скорость в момент $t_0$: $v(t_0) = s'(t_0)$ — взять производную и подставить.</li>
+    <li>Ускорение: $a(t_0) = v'(t_0)$ — производная скорости.</li>
+    <li>«Когда скорость равна нулю» → решить $s'(t) = 0$.</li>
+  </ul>
+</div>
+
+<!-- =================== ЗАКЛЮЧЕНИЕ =================== -->
+<h2><span class="icon">★</span> Главное в одной таблице</h2>
+
+<table>
+  <tr><th>Чтобы…</th><th>Делай</th></tr>
+  <tr><td>Взять производную</td><td>Структура → правило → таблица → упрощение</td></tr>
+  <tr><td>Найти угловой коэффициент касательной в точке</td><td>Вычисли $f'(x_0)$</td></tr>
+  <tr><td>Найти промежутки возрастания</td><td>Реши $f'(x) > 0$</td></tr>
+  <tr><td>Найти промежутки убывания</td><td>Реши $f'(x) < 0$</td></tr>
+  <tr><td>Найти точки экстремума</td><td>$f'(x) = 0$ → проверь смену знака</td></tr>
+  <tr><td>Найти max/min на отрезке</td><td>Значения $f$ в крит. точках + на концах, сравни</td></tr>
+  <tr><td>Найти скорость по координате</td><td>$v = s'(t)$</td></tr>
+  <tr><td>Найти ускорение по скорости</td><td>$a = v'(t)$</td></tr>
+</table>
+
+</div>
+</body>
+</html>
